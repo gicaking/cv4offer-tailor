@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -11,8 +12,7 @@ from . import __version__
 def cmd_generate(args):
     """Generate a tailored CV from master CV + job posting."""
     from .checker import check_cv
-    from .parser import parse_master
-    from .tailor import compile_tex, select_content
+    from .tailor import generate_cv
 
     posting_path = Path(args.posting)
     master_path = Path(args.master)
@@ -24,38 +24,39 @@ def cmd_generate(args):
         print(f"Error: master CV not found: {master_path}", file=sys.stderr)
         sys.exit(1)
 
-    posting = posting_path.read_text(encoding="utf-8")
+    from .parser import parse_master
     parsed = parse_master(master_path)
-
     print(f"Parsed master CV: {len(parsed['skills'])} skills, "
           f"{len(parsed['bullets'])} bullets, "
           f"{len(parsed['frozen_sections'])} frozen sections")
 
     print("Analyzing job posting and selecting optimal content...")
-    selection = select_content(posting, parsed, api_key=args.api_key)
+    result = generate_cv(
+        posting_path=posting_path,
+        master_path=master_path,
+        output_path=args.output,
+        api_key=args.api_key,
+        compile_pdf=not args.no_compile,
+    )
+
+    selection = result["selection"]
+    analysis = selection.get("analysis", {})
 
     print(f"\nJob analysis:")
-    analysis = selection.get("analysis", {})
     print(f"  Company: {analysis.get('company_name', '?')}")
     print(f"  Position: {analysis.get('position_title', '?')}")
     print(f"  Industry: {analysis.get('industry', '?')}")
     print(f"  ATS keywords: {', '.join(analysis.get('ats_keywords', []))}")
 
-    # Determine output path
-    company = analysis.get("company_name", "output").lower()
-    company = company.replace(" ", "_").replace(".", "")
-    if args.output:
-        out_path = Path(args.output)
-    else:
-        out_path = Path(f"cv_{company}.tex")
-
-    # For now, write the selection as JSON (full assembly coming in v0.2)
-    selection_path = out_path.with_suffix(".selection.json")
-    selection_path.write_text(json.dumps(selection, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nSelection saved: {selection_path}")
-
     print(f"\nSelected {len(selection.get('selected_skills', []))} skills")
     print(f"Achievement: {selection.get('selected_achievement', '?')}")
+
+    # Save selection JSON alongside tex
+    tex_path = Path(result["tex_path"])
+    selection_path = tex_path.with_suffix(".selection.json")
+    selection_path.write_text(
+        json.dumps(selection, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     # ATS coverage report
     coverage = selection.get("ats_coverage", {})
@@ -65,7 +66,22 @@ def cmd_generate(args):
             mark = "✓" if location else "✗"
             print(f"  [{mark}] {keyword} -> {location}")
 
-    print(f"\nDone. Next: cv4offer assemble {selection_path}")
+    print(f"\nTeX: {result['tex_path']}")
+    if "pdf_path" in result:
+        print(f"PDF: {result['pdf_path']}")
+
+        # Auto-check quality
+        check_result = check_cv(result["tex_path"])
+        if "error" not in check_result:
+            s = check_result["summary"]
+            print(f"\nQuality: {s['critical']} critical, {s['warning']} warnings, {s['info']} info")
+            print(f"Pages: {check_result['pages']}, fill: {check_result['page_fill']}")
+            if s["critical"] > 0 or s["warning"] > 0:
+                for issue in check_result["issues"]:
+                    if issue["severity"] in ("CRITICAL", "WARNING"):
+                        print(f"  [{issue['severity']}] {issue['type']}: {issue.get('text', '')}")
+
+    print("\nDone.")
 
 
 def cmd_check(args):
@@ -106,7 +122,6 @@ def cmd_parse(args):
     print(f"\nBullets: {len(parsed['bullets'])}")
     companies = set()
     for tag_id in parsed["bullets"]:
-        import re
         m = re.match(r"^([a-zA-Z]+)_", tag_id)
         if m:
             companies.add(m.group(1))
@@ -139,6 +154,7 @@ def main():
     gen.add_argument("--master", "-m", required=True, help="Path to master CV (.tex)")
     gen.add_argument("--output", "-o", help="Output .tex path (default: cv_<company>.tex)")
     gen.add_argument("--api-key", help="Anthropic API key (or set ANTHROPIC_API_KEY)")
+    gen.add_argument("--no-compile", action="store_true", help="Skip PDF compilation")
     gen.set_defaults(func=cmd_generate)
 
     # check
