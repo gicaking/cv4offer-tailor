@@ -1,0 +1,263 @@
+% ============================================================
+% CV MASTER — Example Template for cv4offer
+% ============================================================
+% This file demonstrates the tagging system used by cv4offer.
+% Copy it, fill in YOUR data, and use it as your master CV.
+%
+% TAG SYSTEM (parsed by cv4offer):
+%   %%SKILL:id :: LaTeX content           — skill pool item
+%   %%BULLET:company_num_vN :: LaTeX      — bullet variant (v1=standard, v2=expanded, v3=short)
+%   %%ACHIEVEMENT_3:id :: LaTeX           — selectable achievement variant
+%   %%SUMMARY:id :: LaTeX                 — summary template
+%   %%FROZEN_SECTION:start:name           — start of frozen (never-change) section
+%   %%FROZEN_SECTION:end:name             — end of frozen section
+%
+% PLACEHOLDERS (cv4offer replaces these):
+%   %%RODO_COMPANY_NAME  — company name in GDPR/RODO clause
+%   %%HEADER_TITLE       — position title in the header
+%
+% COMPILE: pdflatex example_master.tex
+% ============================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% Encoding and language
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+
+% Margins
+\usepackage[left=1.2cm,right=1.2cm,top=1.4cm,bottom=1.2cm,headheight=14pt,headsep=5mm]{geometry}
+
+% Colors
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{0,90,160}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{darkgray}{RGB}{80,80,80}
+
+% Fonts
+\usepackage[default]{lato}
+
+% Layout
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{paracol}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdfauthor={Your Name},
+    pdftitle={CV Your Name}
+}
+
+% ============================================================
+% HEADER AND RODO/GDPR
+% ============================================================
+% %%RODO_COMPANY_NAME :: [COMPANY NAME]
+% %%HEADER_TITLE :: Software Engineer
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\LARGE\textbf{Your Name} \quad \small\textcolor{gray}{\faPhone\ +1 555 123 456}}
+\fancyhead[R]{\textcolor{darkgray}{Software Engineer}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\textcolor{gray}{\scriptsize\textit{I consent to the processing of my personal data for recruitment purposes.}}}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyhead[L]{\LARGE\textbf{Your Name} \quad \small\textcolor{gray}{\faPhone\ +1 555 123 456}}\fancyhead[R]{\textcolor{darkgray}{Software Engineer}}\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+
+% Helper commands
+\newcommand{\sectiontitle}[1]{%
+    \vspace{0.08cm}
+    {\color{accent}\large\textbf{#1}}
+    \vspace{0.08cm}
+}
+
+\newcommand{\job}[3]{%
+    \textbf{#1} \hfill \textcolor{darkgray}{#3}\\
+    \textit{#2}
+    \vspace{0.02cm}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\setlength{\columnsep}{1cm}
+\columnratio{0.30}
+\begin{paracol}{2}
+
+% ===================== LEFT COLUMN =====================
+\begin{leftcolumn}
+\tolerance=9999
+\emergencystretch=3em
+\justifying
+
+% ============================================================
+% SKILL POOL — cv4offer picks 12-18 from ~30 items
+% ============================================================
+%
+% --- GROUP: Engineering ---
+% %%SKILL:eng_python :: \item Python (Django, FastAPI)
+% %%SKILL:eng_js :: \item JavaScript / TypeScript
+% %%SKILL:eng_react :: \item React, Next.js
+% %%SKILL:eng_sql :: \item SQL, PostgreSQL
+% %%SKILL:eng_docker :: \item Docker, CI/CD pipelines
+% %%SKILL:eng_git :: \item Git, GitHub Actions
+% %%SKILL:eng_aws :: \item AWS (EC2, S3, Lambda)
+% %%SKILL:eng_api :: \item REST API design
+% %%SKILL:eng_testing :: \item Unit/integration testing
+%
+% --- GROUP: Analytics ---
+% %%SKILL:anal_data :: \item Data analysis, visualization
+% %%SKILL:anal_ml :: \item Machine Learning (scikit-learn)
+% %%SKILL:anal_bi :: \item Power BI, dashboards
+%
+% --- GROUP: Soft skills ---
+% %%SKILL:soft_team :: \item Team collaboration
+% %%SKILL:soft_comm :: \item Clear technical communication
+% %%SKILL:soft_problem :: \item Problem solving
+% %%SKILL:soft_agile :: \item Agile / Scrum
+%
+% --- GROUP: Languages ---
+% %%SKILL:lang_en :: \item English (native)
+% %%SKILL:lang_es :: \item Spanish (conversational)
+
+\sectiontitle{Skills}
+
+{\small\textcolor{darkgray}{Engineering}}
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=-0.05cm,topsep=0cm,label=$\checkmark$]
+    \item Python (Django, FastAPI)
+    \item JavaScript / TypeScript
+    \item React, Next.js
+    \item SQL, PostgreSQL
+    \item Docker, CI/CD pipelines
+    \item Git, GitHub Actions
+    \item AWS (EC2, S3, Lambda)
+    \item REST API design
+\end{itemize}
+\vspace{0.05cm}
+{\small\textcolor{darkgray}{Analytics}}
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=-0.05cm,topsep=0cm,label=$\checkmark$]
+    \item Data analysis, visualization
+    \item Power BI, dashboards
+\end{itemize}
+\vspace{0.05cm}
+{\small\textcolor{darkgray}{Soft skills}}
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=-0.05cm,topsep=0cm,label=$\checkmark$]
+    \item Team collaboration
+    \item Problem solving
+    \item Agile / Scrum
+\end{itemize}
+\vspace{0.05cm}
+{\small\textcolor{darkgray}{Languages}}
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=-0.05cm,topsep=0cm,label=$\checkmark$]
+    \item English (native)
+\end{itemize}
+
+\vspace{0.3cm}
+
+% %%FROZEN_SECTION:start:education
+\sectiontitle{Education}
+
+\textbf{B.Sc. Computer Science}\\
+\textit{MIT} \hfill \textcolor{darkgray}{2018--2022}
+% %%FROZEN_SECTION:end:education
+
+\vspace{0.3cm}
+
+% %%FROZEN_SECTION:start:contact
+\sectiontitle{Contact}
+
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=0cm,topsep=0cm,label={}]
+    \item \faEnvelope\ \href{mailto:you@email.com}{you@email.com}
+    \item \faLinkedin\ \href{https://linkedin.com/in/yourname}{linkedin.com/in/yourname}
+    \item \faGithub\ \href{https://github.com/yourname}{github.com/yourname}
+\end{itemize}
+% %%FROZEN_SECTION:end:contact
+
+\end{leftcolumn}
+
+% ===================== RIGHT COLUMN =====================
+\begin{rightcolumn}
+
+% ============================================================
+% SUMMARY — cv4offer writes a new one based on templates
+% ============================================================
+% %%SUMMARY:general :: Software engineer with 5 years of experience building web applications at scale. Led migration of monolith to microservices at Acme Corp, reducing deploy time by \textbf{70\%}. Delivered features used by \textbf{2M+ users}. Looking to grow in distributed systems and technical leadership.
+% %%SUMMARY:startup :: Full-stack engineer experienced in 0-to-1 product development. Built and shipped 3 products from scratch, one reaching \textbf{50K MAU} in 6 months. Fast learner who thrives in ambiguity. Seeking early-stage teams building meaningful products.
+% %%SUMMARY:data :: Software engineer with a strong data background. Built ML pipelines processing \textbf{10M+ records daily}. Combined engineering rigor with analytical thinking to deliver insights that drove \textbf{\$2M} in cost savings. Growing toward ML engineering and data platform roles.
+
+\sectiontitle{Professional Summary}
+
+Software engineer with 5 years of experience building web applications at scale.
+Led migration of monolith to microservices at Acme Corp, reducing deploy time by \textbf{70\%}.
+Delivered features used by \textbf{2M+ users}.
+Looking to grow in distributed systems and technical leadership.
+
+\vspace{0.2cm}
+
+% ============================================================
+% ACHIEVEMENTS
+% ============================================================
+
+\sectiontitle{Key Achievements}
+
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=0.05cm,topsep=0cm]
+% %%FROZEN_SECTION:start:achievement_1
+    \item Reduced API response time by \textbf{60\%} through caching strategy and query optimization, handling \textbf{10K req/s} at peak
+% %%FROZEN_SECTION:end:achievement_1
+% %%FROZEN_SECTION:start:achievement_2
+    \item Led team of 4 to deliver payment integration on time, processing \textbf{\$5M/month}
+% %%FROZEN_SECTION:end:achievement_2
+% Achievement #3 — cv4offer selects the best variant:
+% %%ACHIEVEMENT_3:A_infra :: \item Designed and deployed CI/CD pipeline reducing release cycle from 2 weeks to \textbf{2 hours}, with \textbf{zero downtime} deployments
+% %%ACHIEVEMENT_3:B_ml :: \item Built recommendation engine increasing user engagement by \textbf{35\%}, serving \textbf{2M+ users} in real-time
+% %%ACHIEVEMENT_3:C_cost :: \item Optimized cloud infrastructure costs by \textbf{40\%} (\textbf{\$180K/year} saved) through right-sizing and spot instances
+    \item Designed and deployed CI/CD pipeline reducing release cycle from 2 weeks to \textbf{2 hours}
+\end{itemize}
+
+\vspace{0.2cm}
+
+% ============================================================
+% EXPERIENCE — bullets have v1/v2/v3 variants
+% ============================================================
+
+\sectiontitle{Work Experience}
+
+\job{Senior Software Engineer}{Acme Corp}{2022--present}
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=0cm,topsep=0cm]
+% %%BULLET:acme_1_v1 :: \item Led monolith-to-microservices migration, reducing deploy time by \textbf{70\%}
+% %%BULLET:acme_1_v2 :: \item Architected and led migration from Django monolith to 12 microservices, cutting deploy time from 45 min to \textbf{13 min} and enabling independent team releases
+% %%BULLET:acme_1_v3 :: \item Monolith to microservices: deploy time \textbf{-70\%}
+% %%BULLET:acme_2_v1 :: \item Built real-time notification system handling \textbf{50K events/min}
+% %%BULLET:acme_2_v2 :: \item Designed and implemented event-driven notification system using Kafka, processing \textbf{50K events/min} with \textbf{99.9\%} delivery rate
+% %%BULLET:acme_2_v3 :: \item Notification system: \textbf{50K events/min}, 99.9\% delivery
+% %%BULLET:acme_3_v1 :: \item Mentored 3 junior engineers, 2 promoted within 12 months
+% %%BULLET:acme_3_v2 :: \item Established engineering onboarding program and mentored 3 junior developers, with 2 earning promotions within their first year
+    \item Led monolith-to-microservices migration, reducing deploy time by \textbf{70\%}
+    \item Built real-time notification system handling \textbf{50K events/min}
+    \item Mentored 3 junior engineers, 2 promoted within 12 months
+\end{itemize}
+
+\vspace{0.15cm}
+
+\job{Software Engineer}{StartupXYZ}{2020--2022}
+\begin{itemize}[leftmargin=*,labelsep=0.3cm,itemsep=0cm,topsep=0cm]
+% %%BULLET:startup_1_v1 :: \item Built MVP from scratch, reaching \textbf{50K MAU} in 6 months
+% %%BULLET:startup_1_v2 :: \item Designed and built full-stack MVP (React + FastAPI) from zero to \textbf{50K monthly active users} in 6 months, iterating on user feedback weekly
+% %%BULLET:startup_1_v3 :: \item MVP: 0 to \textbf{50K MAU} in 6 months
+% %%BULLET:startup_2_v1 :: \item Implemented payment processing handling \textbf{\$5M/month}
+% %%BULLET:startup_2_v2 :: \item Integrated Stripe payment processing with subscription management, handling \textbf{\$5M monthly} with PCI compliance and fraud detection
+    \item Built MVP from scratch, reaching \textbf{50K MAU} in 6 months
+    \item Implemented payment processing handling \textbf{\$5M/month}
+\end{itemize}
+
+\end{rightcolumn}
+\end{paracol}
+\end{document}

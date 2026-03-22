@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "cv4offer"
+version = "0.1.0"
+description = "AI-powered CV tailor. Generates a job-specific CV from your master CV and a job posting. LaTeX to PDF."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "Andrzej Gicala", email = "andrzej.gicala@gmail.com"},
+]
+keywords = ["cv", "resume", "latex", "job", "ats", "ai", "tailor", "pdf"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Text Processing :: Markup :: LaTeX",
+]
+
+dependencies = [
+    "anthropic>=0.40.0",
+    "PyMuPDF>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+cv4offer = "cv4offer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gicaking/cv4offer-tailor"
+Issues = "https://github.com/gicaking/cv4offer-tailor/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
